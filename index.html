@@ -4,187 +4,255 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Resume Review — The Akin Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{
-    --accent:#B6D800;
-    --bg:#0a0a0a;
-    --card:#111;
-    --border:#222;
+    --accent:#E8A75D;
+    --accent-dim:rgba(232,167,93,0.12);
+    --bg:#15140F;
+    --bg-soft:#1A1812;
+    --card:#1E1C16;
+    --card-2:#221F18;
+    --border:#2E2B22;
+    --border-soft:#26241D;
+    --text:#F2EFE6;
+    --text-dim:#A8A398;
+    --text-faint:#6E6A5E;
+    --good:#8FAE7E;
+    --warn:#D98C6B;
 }
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}
 
 body{
+    font-family:'Inter',system-ui,sans-serif;
     background:var(--bg);
-    color:white;
+    background-image:
+        radial-gradient(ellipse 600px 400px at 20% -10%, rgba(232,167,93,0.06), transparent),
+        radial-gradient(ellipse 500px 400px at 90% 10%, rgba(143,174,126,0.04), transparent);
+    color:var(--text);
     min-height:100vh;
     display:flex;
     flex-direction:column;
     align-items:center;
-    padding:60px 20px 80px;
+    padding:70px 20px 90px;
+    line-height:1.6;
 }
 
-.wrap{
-    width:100%;
-    max-width:680px;
-}
+.wrap{width:100%;max-width:700px;}
 
+/* ── HEADER ── */
 header{
     text-align:center;
-    margin-bottom:40px;
+    margin-bottom:48px;
 }
 
-.tag{
-    display:inline-block;
-    padding:6px 14px;
-    border:1px solid rgba(182,216,0,0.25);
-    border-radius:999px;
-    font-size:11px;
+.brand{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
     letter-spacing:1.5px;
-    color:var(--accent);
-    margin-bottom:18px;
+    color:var(--text-faint);
     text-transform:uppercase;
+    margin-bottom:22px;
+}
+
+.brand-dot{
+    width:5px;height:5px;
+    border-radius:50%;
+    background:var(--accent);
 }
 
 h1{
-    font-size:clamp(1.8rem,5vw,2.6rem);
+    font-family:'Source Serif 4',serif;
+    font-weight:600;
+    font-size:clamp(2.1rem,6vw,3rem);
     letter-spacing:-0.5px;
-    margin-bottom:10px;
+    margin-bottom:14px;
+    color:var(--text);
 }
 
 header p{
-    color:#888;
-    font-size:0.95rem;
+    color:var(--text-dim);
+    font-size:1rem;
+    max-width:420px;
+    margin:0 auto;
 }
 
+/* ── INPUT CARD ── */
 .box{
     background:var(--card);
     border:1px solid var(--border);
-    border-radius:18px;
-    padding:24px;
+    border-radius:16px;
+    padding:6px;
+    box-shadow:0 1px 0 rgba(255,255,255,0.02) inset, 0 20px 50px -20px rgba(0,0,0,0.5);
+}
+
+.box-inner{
+    padding:22px 22px 18px;
 }
 
 textarea{
     width:100%;
-    min-height:260px;
-    background:#0a0a0a;
-    border:1px solid #2a2a2a;
-    border-radius:10px;
-    padding:16px;
-    color:white;
-    font-size:0.9rem;
-    line-height:1.6;
-    font-family:Inter,system-ui,sans-serif;
+    min-height:280px;
+    background:transparent;
+    border:none;
+    color:var(--text);
+    font-size:0.95rem;
+    line-height:1.7;
+    font-family:'Inter',system-ui,sans-serif;
     outline:none;
     resize:vertical;
-    transition:border-color 0.2s;
 }
 
-textarea:focus{border-color:var(--accent);}
-textarea::placeholder{color:#444;}
+textarea::placeholder{color:var(--text-faint);}
 
-.row{
+.box-footer{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-top:14px;
+    padding:14px 18px;
+    border-top:1px solid var(--border-soft);
+    background:var(--card-2);
+    border-radius:0 0 12px 12px;
 }
 
 .char-count{
     font-size:12px;
-    color:#555;
+    color:var(--text-faint);
+    letter-spacing:0.2px;
 }
 
 .run-btn{
     background:var(--accent);
-    color:#000;
+    color:#23170A;
     border:none;
-    padding:13px 30px;
+    padding:11px 24px;
     border-radius:10px;
-    font-weight:700;
-    font-size:0.92rem;
+    font-weight:600;
+    font-size:0.88rem;
     cursor:pointer;
     transition:all 0.2s ease;
     display:flex;
     align-items:center;
     gap:8px;
+    font-family:'Inter',system-ui,sans-serif;
 }
 
-.run-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(182,216,0,0.25);}
-.run-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:none;}
+.run-btn:hover{background:#EFB877;transform:translateY(-1px);}
+.run-btn:active{transform:translateY(0);}
+.run-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
 
 .spinner{
-    width:14px;height:14px;
-    border:2px solid rgba(0,0,0,0.2);
-    border-top-color:#000;
+    width:13px;height:13px;
+    border:2px solid rgba(35,23,10,0.25);
+    border-top-color:#23170A;
     border-radius:50%;
     animation:spin 0.7s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg);}}
 
+/* ── OUTPUT ── */
 .output{
-    margin-top:24px;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:18px;
-    padding:28px;
+    margin-top:28px;
     display:none;
+    animation:fadeIn 0.5s ease;
 }
-
-.output.show{display:block;animation:fadeIn 0.4s ease;}
+.output.show{display:block;}
 
 @keyframes fadeIn{
-    from{opacity:0;transform:translateY(10px);}
+    from{opacity:0;transform:translateY(14px);}
     to{opacity:1;transform:translateY(0);}
 }
 
-.output-label{
-    font-size:11px;
-    letter-spacing:1.5px;
-    color:var(--accent);
-    text-transform:uppercase;
-    margin-bottom:16px;
+.result-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,0.5);
 }
 
-.output-text{
-    color:#ddd;
-    font-size:0.92rem;
+.result-head{
+    padding:20px 24px;
+    border-bottom:1px solid var(--border-soft);
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.result-head-dot{
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--good);
+}
+
+.result-head span{
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--text-faint);
+    font-weight:600;
+}
+
+.result-body{
+    padding:26px 24px 24px;
+}
+
+.result-text{
+    color:var(--text);
+    font-size:0.96rem;
     line-height:1.85;
     white-space:pre-wrap;
 }
 
-.error-text{
-    color:#ff6b6b;
+.error-card{
+    background:rgba(217,140,107,0.08);
+    border:1px solid rgba(217,140,107,0.25);
+    border-radius:16px;
+    padding:22px 24px;
+    color:var(--warn);
     font-size:0.9rem;
 }
 
-.copy-btn{
+.actions-row{
+    display:flex;
+    gap:10px;
     margin-top:18px;
+}
+
+.copy-btn,.again-btn{
     background:transparent;
-    border:1px solid #2a2a2a;
-    color:#666;
-    padding:7px 16px;
-    border-radius:8px;
-    font-size:12px;
+    border:1px solid var(--border);
+    color:var(--text-dim);
+    padding:8px 16px;
+    border-radius:9px;
+    font-size:12.5px;
     cursor:pointer;
     transition:all 0.2s;
+    font-family:'Inter',system-ui,sans-serif;
 }
-.copy-btn:hover{border-color:var(--accent);color:var(--accent);}
+.copy-btn:hover,.again-btn:hover{border-color:var(--accent);color:var(--accent);}
 
+/* ── FOOTER ── */
 footer{
-    margin-top:50px;
+    margin-top:60px;
     text-align:center;
-    color:#444;
+    color:var(--text-faint);
     font-size:0.82rem;
 }
-footer a{color:#666;text-decoration:none;}
-footer a:hover{color:var(--accent);}
+footer a{color:var(--text-dim);text-decoration:none;border-bottom:1px solid var(--border);transition:color 0.2s,border-color 0.2s;}
+footer a:hover{color:var(--accent);border-color:var(--accent);}
 
-@media(max-width:500px){
-    body{padding:40px 16px 60px;}
-    .box{padding:18px;}
-    .row{flex-direction:column;align-items:stretch;gap:12px;}
+@media(max-width:560px){
+    body{padding:48px 16px 70px;}
+    .box-inner{padding:16px 16px 12px;}
+    textarea{min-height:220px;}
+    .box-footer{flex-direction:column;align-items:stretch;gap:12px;padding:14px;}
     .run-btn{justify-content:center;}
+    .result-body{padding:20px 18px;}
 }
 </style>
 </head>
@@ -192,29 +260,27 @@ footer a:hover{color:var(--accent);}
 
 <div class="wrap">
     <header>
-        <span class="tag">AI Powered</span>
-        <h1>Resume Review</h1>
-        <p>Paste your resume. Get direct, specific feedback in seconds.</p>
+        <div class="brand"><span class="brand-dot"></span>The Akin Project</div>
+        <h1>Get an honest read on your resume</h1>
+        <p>Paste it in. See exactly what's working, what isn't, and what to fix first.</p>
     </header>
 
     <div class="box">
-        <textarea id="resume-input" placeholder="Paste your full resume text here..."></textarea>
-        <div class="row">
+        <div class="box-inner">
+            <textarea id="resume-input" placeholder="Paste your full resume here — experience, education, skills, all of it."></textarea>
+        </div>
+        <div class="box-footer">
             <span class="char-count" id="char-count">0 characters</span>
             <button class="run-btn" id="run-btn" onclick="runReview()">
-                <span>Review My Resume</span>
+                <span>Review my resume</span>
             </button>
         </div>
     </div>
 
-    <div class="output" id="output">
-        <div class="output-label">Feedback</div>
-        <div class="output-text" id="output-text"></div>
-        <button class="copy-btn" id="copy-btn" onclick="copyOutput()" style="display:none;">Copy</button>
-    </div>
+    <div class="output" id="output"></div>
 
     <footer>
-        Built by <a href="https://discord.gg/kYnNsAgM">The Akin Project</a>
+        A free tool from <a href="https://discord.gg/kYnNsAgM">The Akin Project</a> community
     </footer>
 </div>
 
@@ -225,45 +291,43 @@ const textarea = document.getElementById('resume-input');
 const charCount = document.getElementById('char-count');
 
 textarea.addEventListener('input', () => {
-    charCount.textContent = textarea.value.length + ' characters';
+    charCount.textContent = textarea.value.length.toLocaleString() + ' characters';
 });
 
 function setLoading(loading){
     const btn = document.getElementById('run-btn');
     if(loading){
         btn.disabled = true;
-        btn.innerHTML = '<div class="spinner"></div><span>Reviewing...</span>';
+        btn.innerHTML = '<div class="spinner"></div><span>Reading it over...</span>';
     } else {
         btn.disabled = false;
-        btn.innerHTML = '<span>Review My Resume</span>';
+        btn.innerHTML = '<span>Review my resume</span>';
     }
 }
 
-function copyOutput(){
-    const text = document.getElementById('output-text').innerText;
-    navigator.clipboard.writeText(text).then(() => {
-        const btn = document.getElementById('copy-btn');
-        btn.textContent = 'Copied!';
-        setTimeout(() => btn.textContent = 'Copy', 1500);
-    });
+function flashError(){
+    textarea.style.transition = 'box-shadow 0.2s';
+    textarea.parentElement.parentElement.style.boxShadow = '0 0 0 1px rgba(217,140,107,0.5), 0 20px 50px -20px rgba(0,0,0,0.5)';
+    setTimeout(() => {
+        textarea.parentElement.parentElement.style.boxShadow = '0 1px 0 rgba(255,255,255,0.02) inset, 0 20px 50px -20px rgba(0,0,0,0.5)';
+    }, 900);
 }
 
 async function runReview(){
     const resume = textarea.value.trim();
     if(!resume){
         textarea.focus();
-        textarea.style.borderColor = '#ff6b6b';
-        setTimeout(() => textarea.style.borderColor = '#2a2a2a', 1000);
+        flashError();
         return;
     }
     if(resume.length < 50){
-        showOutput('Paste your full resume — that looks too short to review properly.', true);
+        renderError('That looks too short to review properly — paste your full resume.');
         return;
     }
 
     setLoading(true);
 
-    const sys = 'You are a direct, experienced resume reviewer for The Akin Project, a community for ambitious beginners. Review the resume pasted by the user. Give specific, honest feedback — no generic encouragement like "looks great!" unless it truly is. Structure your response in this exact order: 1) Overall impression (2-3 sentences, be honest about strengths and weaknesses), 2) Top 3 specific things to fix, with exact rewording suggestions where possible, 3) One thing that is genuinely strong about it, 4) A specific next step. Be direct and constructive like a mentor who wants them to succeed, not harsh, not falsely positive. Plain text only, no markdown, no asterisks for bold.';
+    const sys = 'You are an experienced, direct resume reviewer who genuinely wants people to succeed. Review the resume pasted by the user. Give specific, honest feedback, never generic encouragement. Structure your response in this exact order with these exact headers, each on its own line: OVERALL: (2-3 sentences, honest about strengths and weaknesses) ||| FIX THESE: (top 3 specific things to fix, with exact rewording suggestions where possible, numbered 1-3) ||| WHAT WORKS: (one thing genuinely strong about it) ||| NEXT STEP: (one specific, concrete action to take right now). Use the exact delimiter ||| between sections. Be direct and constructive, not harsh, not falsely positive. Plain text only, no markdown, no asterisks.';
 
     try{
         const res = await fetch(VERCEL_URL + '/api/chat', {
@@ -274,30 +338,79 @@ async function runReview(){
 
         if(!res.ok){
             const err = await res.json().catch(() => ({}));
-            showOutput('Error: ' + (err.error || res.status) + '. Try again in a moment.', true);
+            renderError('Something went wrong on our end (' + (err.error || res.status) + '). Give it another try in a moment.');
             setLoading(false);
             return;
         }
 
         const data = await res.json();
-        showOutput(data.result || 'No response received. Try again.', false);
+        renderResult(data.result || '');
     } catch(e){
-        showOutput('Network error: ' + e.message + '. Check your connection and try again.', true);
+        renderError("Couldn't connect. Check your connection and try again.");
     }
 
     setLoading(false);
 }
 
-function showOutput(text, isError){
+function renderResult(raw){
     const output = document.getElementById('output');
-    const outputText = document.getElementById('output-text');
-    const copyBtn = document.getElementById('copy-btn');
 
-    outputText.textContent = text;
-    outputText.className = isError ? 'output-text error-text' : 'output-text';
-    copyBtn.style.display = isError ? 'none' : 'inline-block';
+    const parts = raw.split('|||').map(s => s.trim());
+    let html = '';
+
+    if(parts.length >= 4){
+        const labels = ['Overall', 'Fix these', 'What works', 'Next step'];
+        const dotColors = ['var(--text-dim)', 'var(--warn)', 'var(--good)', 'var(--accent)'];
+        html = '<div class="result-card"><div class="result-head"><span class="result-head-dot" style="background:var(--good)"></span><span>Review complete</span></div><div class="result-body">';
+        parts.slice(0,4).forEach((part, i) => {
+            const cleaned = part.replace(/^(OVERALL|FIX THESE|WHAT WORKS|NEXT STEP):?\s*/i, '');
+            html += '<div style="margin-bottom:' + (i < 3 ? '24px' : '0') + '">';
+            html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">';
+            html += '<span style="width:6px;height:6px;border-radius:50%;background:' + dotColors[i] + ';display:inline-block;"></span>';
+            html += '<span style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-faint);font-weight:600;">' + labels[i] + '</span>';
+            html += '</div>';
+            html += '<div class="result-text">' + escapeHtml(cleaned) + '</div>';
+            html += '</div>';
+        });
+        html += '</div></div>';
+    } else {
+        html = '<div class="result-card"><div class="result-head"><span class="result-head-dot" style="background:var(--good)"></span><span>Review complete</span></div><div class="result-body"><div class="result-text">' + escapeHtml(raw) + '</div></div></div>';
+    }
+
+    html += '<div class="actions-row"><button class="copy-btn" onclick="copyOutput()">Copy feedback</button><button class="again-btn" onclick="runAgain()">Review again</button></div>';
+
+    output.innerHTML = html;
+    output.dataset.raw = raw;
     output.classList.add('show');
-    output.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+    output.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function renderError(msg){
+    const output = document.getElementById('output');
+    output.innerHTML = '<div class="error-card">' + escapeHtml(msg) + '</div>';
+    output.classList.add('show');
+}
+
+function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+}
+
+function copyOutput(){
+    const output = document.getElementById('output');
+    const text = output.dataset.raw ? output.dataset.raw.replace(/\|\|\|/g, '\n\n') : '';
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const original = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = original, 1500);
+    });
+}
+
+function runAgain(){
+    textarea.focus();
+    textarea.scrollIntoView({behavior:'smooth', block:'center'});
 }
 </script>
 
